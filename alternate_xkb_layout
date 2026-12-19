@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+
+set -euo pipefail
+
+STATE_FILE="${XDG_RUNTIME_DIR:-/tmp}/keyboard-layout.state"
+
+if [[ -f "$STATE_FILE" ]] && [[ "$(cat "$STATE_FILE")" == "br" ]]; then
+    setxkbmap -layout us -variant altgr-intl
+    printf '%s\n' "us-altgr-intl" > "$STATE_FILE"
+    echo "Keyboard layout: US International (AltGr)"
+    dunstify "Keyboard layout: US International (AltGr)"
+else
+    setxkbmap -model abnt2 -layout br -variant abnt2
+    printf '%s\n' "br" > "$STATE_FILE"
+    echo "Keyboard layout: Brazilian"
+    dunstify "Keyboard layout: Brazilian"
+fi

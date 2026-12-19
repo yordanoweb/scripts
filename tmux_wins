@@ -1,0 +1,65 @@
+#!/bin/sh
+
+if tmux a
+then
+
+    echo "Tmux session attached."
+
+else
+
+    tmux new-session \; \
+        send-keys '~/local/htop-rs/htop-rs' C-m \; \
+        rename-session htop \; \
+        detach-client
+
+    tmux new-session \; \
+        send-keys 'grc journalctl -f' C-m \; \
+        rename-session journal \; \
+        detach-client
+
+    tmux new-session \; \
+        send-keys 'sudo grc tcpdump' C-m \; \
+        rename-session tcpdump \; \
+        detach-client
+
+    tmux new-session \; \
+        send-keys 'cd ~/Projects/' C-m \; \
+        rename-session project \; \
+        detach-client
+
+    tmux new-session \; \
+        rename-session netw \; \
+        split-window -h \; \
+        send-keys '~/bin/interval_request http://www.periodico26.cu' C-m \; \
+        detach-client
+
+    tmux new-session \; \
+        rename-session term \; \
+        send-keys '~/bin/serve_things' C-m \; \
+        detach-client
+
+    tmux new-session \; \
+        rename-session vps \; \
+        send-keys 'cd ~/Downloads/' C-m \; \
+        split-window -h \; \
+        detach-client
+
+    tmux new-session \; \
+        rename-session presence \; \
+        send-keys 'keep-presence.py' C-m \; \
+        detach-client
+
+    tmux new-session \; \
+        rename-session ai \; \
+        detach-client
+
+     tmux new-session \; \
+        rename-session wine \; \
+        send-keys 'cd ~/Projects/tev_trader/' C-m \; \
+        send-keys 'source .venv/bin/activate' C-m \; \
+        detach-client
+
+    tmux a
+
+fi
+
